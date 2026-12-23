@@ -4,73 +4,135 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="optionsTitle">Prompt Composer Options</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="options.css" rel="stylesheet">
+    <link href="styles/vendor/driver.css" rel="stylesheet">
 </head>
 <body>
-    <main class="main-container">
-        <h1 data-i18n="optionsH1">Prompt Composer</h1>
-        <div class="content-wrapper">
-            <section class="card language-section">
-                <header class="card-header">
-                    <h2 data-i18n="language">Language</h2>
-                </header>
-                <div class="card-body">
-                    <div class="form-group">
-                        <label for="languageSelector" data-i18n="selectLanguage">Select Language</label>
-                        <select id="languageSelector">
-                            <option value="en" data-i18n="languageEn">English</option>
-                            <option value="es" data-i18n="languageEs">Español</option>
-                        </select>
+    <main class="shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">PC</div>
+                <div>
+                    <strong data-i18n="optionsH1">Prompt Composer</strong>
+                    <span data-i18n="workspaceLabel">Workspace</span>
+                </div>
+            </div>
+            <nav aria-label="Settings">
+                <a class="nav-item active" href="#functions"><span aria-hidden="true">Fx</span><span data-i18n="customFunctionsHeading">Custom Functions</span></a>
+                <a class="nav-item" href="#language"><span aria-hidden="true">Aa</span><span data-i18n="language">Language</span></a>
+            </nav>
+        </aside>
+
+        <section class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow" data-i18n="workspaceLabel">Workspace</p>
+                    <h1 data-i18n="customFunctionsHeading">Custom Functions</h1>
+                </div>
+                <div class="topbar-actions">
+                    <button id="startTourBtn" class="btn btn-secondary" type="button" aria-label="Start tutorial"><span aria-hidden="true">?</span> <span data-i18n="startTourButton">Tutorial</span></button>
+                    <button id="addFunctionBtn" class="btn btn-primary" type="button"><span aria-hidden="true">+</span> <span data-i18n="addFunctionButton">Add Function</span></button>
+                </div>
+            </header>
+
+            <section id="tutorialPractice" class="panel practice-panel">
+                <div class="practice-copy">
+                    <p class="eyebrow" data-i18n="practiceEyebrow">Try it</p>
+                    <h2 data-i18n="practiceTitle">Practice using a command</h2>
+                    <p data-i18n="practiceDescription">Edit the sample prompt, then use the keyboard shortcuts shown beside it.</p>
+                    <div class="shortcut-list" aria-label="Keyboard shortcuts">
+                        <div><kbd>Alt+P</kbd><span data-i18n="shortcutExecutePrompt">Execute prompt</span></div>
+                        <div><kbd>Alt+O</kbd><span data-i18n="shortcutQuoteSelection">Quote selection</span></div>
+                        <div><kbd>Ctrl/⌘+Space</kbd><span data-i18n="shortcutOpenSuggestions">Open suggestions</span></div>
+                        <div><kbd>↑</kbd><kbd>↓</kbd><span data-i18n="shortcutNavigate">Navigate</span></div>
+                        <div><kbd>Enter</kbd><kbd>Tab</kbd><kbd>→</kbd><span data-i18n="shortcutInsert">Insert function</span></div>
+                        <div><kbd>Esc</kbd><span data-i18n="shortcutClose">Close</span></div>
                     </div>
+                </div>
+                <div class="practice-workspace">
+                    <label for="practiceInput" data-i18n="practiceInputLabel">Prompt</label>
+                    <input id="practiceInput" type="text" value="$$withRole(a helpful expert)" autocomplete="off">
                 </div>
             </section>
 
-            <section class="card functions-section">
-                <header class="card-header">
-                    <h2 data-i18n="customFunctionsHeading">Custom Functions</h2>
-                    <button id="addFunctionBtn" class="btn btn-primary" data-i18n="addFunctionButton">Add Function</button>
-                </header>
-                <div class="card-body">
-                    <div id="functionsList">
-                        <!-- Las funciones se cargan aquí -->
+            <section id="language" class="panel language-panel">
+                <div>
+                    <h2 data-i18n="language">Language</h2>
+                    <p data-i18n="languageHint">Choose the interface language.</p>
+                </div>
+                <select id="languageSelector" aria-label="Language">
+                    <option value="en" data-i18n="languageEn">English</option>
+                    <option value="es" data-i18n="languageEs">Español</option>
+                </select>
+            </section>
+
+            <section id="functions" class="panel functions-panel">
+                <div class="functions-toolbar">
+                    <label class="search">
+                        <span aria-hidden="true">⌕</span>
+                        <input id="functionSearch" type="search" data-i18n-placeholder="searchFunctionsPlaceholder" placeholder="Search functions">
+                    </label>
+                    <div class="functions-actions">
+                        <span id="functionCount" class="count">0 functions</span>
+                        <button id="importFunctionsBtn" class="btn btn-secondary" type="button" data-i18n="importLibraryButton">Import</button>
+                        <button id="exportFunctionsBtn" class="btn btn-secondary" type="button" data-i18n="exportLibraryButton">Export</button>
+                        <input id="importFunctionsInput" type="file" accept="application/json,.json" hidden>
                     </div>
                 </div>
+                <div id="functionsList" class="functions-list"></div>
             </section>
-        </div>
+        </section>
     </main>
 
-    <div id="addFunctionModal" class="modal">
-        <div class="modal-content">
-            <section class="card add-function-section">
-                <header class="card-header">
-                    <h2 data-i18n="addNewFunctionHeading">Add New Function</h2>
-                    <button id="closeModalBtn" class="close-btn">&times;</button>
-                </header>
-                <div class="card-body">
-                    <div class="form-group">
-                        <label for="functionName" data-i18n="functionNameLabel">Function Name</label>
-                        <input type="text" id="functionName" data-i18n-placeholder="functionNamePlaceholder" placeholder="e.g., myCustomFunction">
-                    </div>
-                    <div class="form-group">
-                        <label for="functionDescription" data-i18n="functionDescriptionLabel">Description <small>(optional)</small></label>
-                        <input type="text" id="functionDescription" data-i18n-placeholder="functionDescriptionPlaceholder" placeholder="e.g., A function to greet the user">
-                    </div>
-                    <div class="form-group">
-                        <label for="functionParams" data-i18n="functionParamsLabel">Parameters <small>(comma-separated)</small></label>
-                        <input type="text" id="functionParams" data-i18n-placeholder="functionParamsPlaceholder" placeholder="e.g., name:string, age:number">
-                    </div>
-                    <div class="form-group">
-                        <label for="functionBody" data-i18n="functionBodyLabel">Function Body <small>(template string)</small></label>
-                        <textarea id="functionBody" rows="5" data-i18n-placeholder="functionBodyPlaceholder" placeholder="e.g., Hello, {name}!"></textarea>
-                    </div>
-                    <button id="saveFunction" class="btn btn-primary" data-i18n="saveFunctionButton">Save Function</button>
+    <div id="addFunctionModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <section class="modal-card">
+            <header class="modal-header">
+                <div>
+                    <p class="eyebrow" data-i18n="functionEditorLabel">Function editor</p>
+                    <h2 id="modalTitle" data-i18n="addNewFunctionHeading">Add New Function</h2>
                 </div>
-            </section>
-        </div>
+                <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="functionName" data-i18n="functionNameLabel">Function Name</label>
+                    <input type="text" id="functionName" autocomplete="off" data-i18n-placeholder="functionNamePlaceholder" placeholder="e.g., myCustomFunction">
+                    <p class="field-error" id="functionNameError"></p>
+                </div>
+                <div class="form-group">
+                    <label for="functionDescription"><span data-i18n="functionDescriptionLabel">Description</span> <small data-i18n="optionalLabel">(optional)</small></label>
+                    <input type="text" id="functionDescription" data-i18n-placeholder="functionDescriptionPlaceholder" placeholder="e.g., A function to greet the user">
+                </div>
+                <div class="form-group">
+                    <label for="functionParams"><span data-i18n="functionParamsLabel">Parameters</span> <small data-i18n="commaSeparatedLabel">(comma-separated)</small></label>
+                    <input type="text" id="functionParams" data-i18n-placeholder="functionParamsPlaceholder" placeholder="e.g., name:string, age:number">
+                </div>
+                <div class="form-group">
+                    <label for="functionBody"><span data-i18n="functionBodyLabel">Function Body</span> <small data-i18n="templateStringLabel">(template string)</small></label>
+                    <div class="body-editor">
+                        <div class="body-toolbar">
+                            <span id="parameterChips" class="parameter-chips"></span>
+                            <span id="bodyStats" class="body-stats">0 lines · 0 chars</span>
+                        </div>
+                        <textarea id="functionBody" rows="7" spellcheck="true" data-i18n-placeholder="functionBodyPlaceholder" placeholder="e.g., Hello, {name}!"></textarea>
+                    </div>
+                </div>
+                <div class="form-group preview-group">
+                    <div class="preview-heading">
+                        <label data-i18n="previewLabel">Preview</label>
+                        <button id="refreshPreview" class="text-btn" type="button" data-i18n="refreshPreviewButton">Refresh</button>
+                    </div>
+                    <div id="functionPreview" class="function-preview" data-i18n="previewEmpty">Add parameters and a body to preview the result.</div>
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <button id="cancelFunction" class="btn btn-secondary" type="button" data-i18n="cancelButton">Cancel</button>
+                <button id="saveFunction" class="btn btn-primary" type="button" data-i18n="saveFunctionButton">Save Function</button>
+            </footer>
+        </section>
     </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script src="options.js"></script>
 </body>

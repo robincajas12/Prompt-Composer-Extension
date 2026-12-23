@@ -1,0 +1,30 @@
+.item-actions { display:flex; align-items:flex-start; gap:6px; }
+.item-actions button { height:34px; border:1px solid var(--border); border-radius:7px; background:var(--surface); color:var(--muted); font-weight:700; }
+.item-actions .edit-btn { padding:0 10px; }
+.item-actions .favorite-btn { width:34px; color:#e9a23b; font-size:16px; }
+.item-actions .delete-btn { width:34px; color:var(--danger); }
+.item-actions button:hover { border-color:#cbd3df; color:var(--text); }
+.item-actions .delete-btn:hover { border-color:#f0bbbb; background:var(--danger-soft); color:var(--danger); }
+.empty-state { padding:48px 20px; text-align:center; color:var(--muted); }
+.empty-state strong { display:block; margin-bottom:5px; color:var(--text); }
+.btn { min-height:40px; border:0; border-radius:8px; padding:0 14px; font-weight:750; }
+.btn-primary { background:var(--primary); color:white; }
+.btn-primary:hover { background:var(--primary-hover); }
+.btn-secondary { border:1px solid var(--border); background:var(--surface); color:var(--text); }
+.btn-secondary:hover { background:var(--surface-muted); }
+.modal { display:none; position:fixed; inset:0; z-index:1000; align-items:center; justify-content:center; padding:20px; }
+.modal.open { display:flex; }
+.modal-backdrop { position:absolute; inset:0; background:rgba(23,32,51,.48); backdrop-filter:blur(3px); }
+.modal-card { position:relative; z-index:1; width:min(560px,100%); max-height:calc(100vh - 40px); overflow:auto; border-radius:14px; background:var(--surface); box-shadow:var(--shadow); }
+.modal-header,.modal-footer { display:flex; align-items:center; justify-content:space-between; padding:18px 20px; }
+.modal-header { border-bottom:1px solid var(--border); }
+.modal-footer { justify-content:flex-end; gap:8px; border-top:1px solid var(--border); }
+.icon-btn { width:36px; height:36px; border:0; border-radius:8px; background:transparent; color:var(--muted); font-size:24px; }
+.icon-btn:hover { background:var(--surface-muted); color:var(--text); }
+.modal-body { padding:20px; }
+.field-error { min-height:16px; margin:5px 0 -10px; color:var(--danger); font-size:12px; }
+.input-error { border-color:var(--danger)!important; box-shadow:0 0 0 3px rgba(216,76,76,.10)!important; }
+.driver-popover { border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); }
+.driver-popover-title { color:var(--text); }
+.driver-popover-description { color:var(--muted); line-height:1.55; }
+.driver-popover-next-btn,.driver-popover-prev-btn,.driver-popover-close-btn { border-radius:7px; }

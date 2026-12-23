@@ -1,0 +1,21 @@
+select,input[type=text],input[type=search],textarea { border:1px solid #dbe1ea; border-radius:8px; background:var(--surface); color:var(--text); outline:none; transition:border-color 150ms,box-shadow 150ms; }
+select { min-width:150px; height:40px; padding:0 34px 0 12px; }
+select:focus,input:focus,textarea:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(91,91,214,.12); }
+.form-group { margin-bottom:16px; }
+.form-group label { display:block; margin-bottom:7px; font-weight:700; }
+.form-group small { color:var(--muted); font-weight:400; }
+.form-group input,.form-group textarea { width:100%; }
+.form-group input { height:42px; padding:0 12px; }
+.form-group textarea { min-height:150px; resize:vertical; padding:11px 12px; font-family:"SFMono-Regular",Consolas,monospace; }
+.body-editor { overflow:hidden; border:1px solid #dbe1ea; border-radius:8px; background:var(--surface); }
+.body-editor:focus-within { border-color:var(--primary); box-shadow:0 0 0 3px rgba(91,91,214,.12); }
+.body-editor textarea { display:block; border:0; border-radius:0; box-shadow:none!important; }
+.body-toolbar { min-height:42px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 9px; border-bottom:1px solid var(--border); background:var(--surface-muted); }
+.parameter-chips { display:flex; flex-wrap:wrap; gap:5px; }
+.parameter-chip,.text-btn { border:1px solid var(--border); border-radius:6px; background:var(--surface); color:var(--primary); }
+.parameter-chip { min-height:28px; padding:0 8px; font:700 12px "SFMono-Regular",Consolas,monospace; }
+.parameter-chip:hover { border-color:#bbbaf2; background:var(--primary-soft); }
+.body-stats { color:var(--muted); font-size:11px; white-space:nowrap; }
+.preview-heading { display:flex; align-items:center; justify-content:space-between; }
+.preview-heading label { margin:0; } .text-btn { min-height:30px; padding:0 9px; font-size:12px; }
+.function-preview { min-height:72px; border:1px solid var(--border); border-radius:8px; background:var(--surface-muted); padding:10px 12px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }

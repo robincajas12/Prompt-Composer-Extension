@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Prompt Composer — smoke test fixture</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; background: #fafafa; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-top: 16px; }
+    textarea, input { font-size: 14px; padding: 8px; }
+    #plain { width: 480px; }
+    #reactish { width: 480px; box-sizing: border-box; }
+    #editor { width: 480px; min-height: 70px; border: 1px solid #ccc; border-radius: 4px;
+             padding: 8px; background: #fff; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Prompt Composer fixture</h1>
+
+  <label for="plain">Plain textarea</label>
+  <textarea id="plain" rows="5"></textarea>
+
+  <label for="reactish">Controlled input (React-style value tracker)</label>
+  <input id="reactish" type="text" placeholder="simulates React onChange">
+
+  <label for="editor">Contenteditable editor</label>
+  <div id="editor" contenteditable="true"></div>
+
+  <script>
+    // Reproduces React's inputValueTracking exactly: React installs an own
+    // 'value' descriptor on controlled inputs that mirrors writes into a
+    // tracker, and only fires onChange when node.value differs from the
+    // tracker at input-event time. Extensions that write `el.value = x`
+    // directly are silently swallowed by React — this fixture makes that
+    // failure observable without loading React itself.
+    (function () {
+      var node = document.getElementById('reactish');
+      var protoDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+      var tracked = '';
+      Object.defineProperty(node, 'value', {
+        configurable: true,
+        get: function () { return protoDesc.get.call(this); },
+        set: function (value) { tracked = '' + value; protoDesc.set.call(this, value); },
+      });
+      var state = '';
+      node.addEventListener('input', function () {
+        var current = '' + node.value;
+        if (current !== tracked) {
+          tracked = current;
+          state = current;
+        }
+      });
+      window.__getReactState = function () { return state; };
+    })();
+  </script>
+</body>
+</html>

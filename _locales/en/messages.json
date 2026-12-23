@@ -44,7 +44,7 @@
     "description": "Placeholder for the function name input."
   },
   "functionDescriptionLabel": {
-    "message": "Description <small>(optional)</small>",
+    "message": "Description",
     "description": "Label for the function description input."
   },
   "functionDescriptionPlaceholder": {
@@ -52,7 +52,7 @@
     "description": "Placeholder for the function description input."
   },
   "functionParamsLabel": {
-    "message": "Parameters <small>(comma-separated)</small>",
+    "message": "Parameters",
     "description": "Label for the function parameters input."
   },
   "functionParamsPlaceholder": {
@@ -60,7 +60,7 @@
     "description": "Placeholder for the function parameters input."
   },
   "functionBodyLabel": {
-    "message": "Function Body <small>(template string)</small>",
+    "message": "Function Body",
     "description": "Label for the function body input."
   },
   "functionBodyPlaceholder": {
@@ -140,5 +140,233 @@
   "languageEs": {
     "message": "Español",
     "description": "Spanish language option."
+  },
+  "workspaceLabel": {
+    "message": "Workspace",
+    "description": "Workspace section label."
+  },
+  "languageHint": {
+    "message": "Choose the interface language.",
+    "description": "Language setting hint."
+  },
+  "searchFunctionsPlaceholder": {
+    "message": "Search functions",
+    "description": "Search field placeholder."
+  },
+  "functionEditorLabel": {
+    "message": "Function editor",
+    "description": "Function editor eyebrow."
+  },
+  "editFunctionHeading": {
+    "message": "Edit Function",
+    "description": "Heading for the edit function modal."
+  },
+  "editButton": {
+    "message": "Edit",
+    "description": "Edit button text."
+  },
+  "cancelButton": {
+    "message": "Cancel",
+    "description": "Cancel button text."
+  },
+  "emptyFunctionsHint": {
+    "message": "Add a function to start composing prompts.",
+    "description": "Hint displayed in the empty functions state."
+  },
+  "noSearchResults": {
+    "message": "No functions match your search.",
+    "description": "Message shown when search has no results."
+  },
+  "invalidFunctionName": {
+    "message": "Use letters, numbers, and underscores; start with a letter.",
+    "description": "Validation message for function names."
+  },
+  "invalidParameterName": {
+    "message": "Parameter names must start with a letter and contain only letters, numbers, or underscores.",
+    "description": "Validation message for parameter names."
+  },
+  "previewLabel": {
+    "message": "Preview",
+    "description": "Preview panel label."
+  },
+  "refreshPreviewButton": {
+    "message": "Refresh",
+    "description": "Refresh preview button."
+  },
+  "previewEmpty": {
+    "message": "Add parameters and a body to preview the result.",
+    "description": "Empty preview state."
+  },
+  "optionalLabel": {
+    "message": "(optional)",
+    "description": "Optional field label."
+  },
+  "commaSeparatedLabel": {
+    "message": "(comma-separated)",
+    "description": "Comma-separated field hint."
+  },
+  "templateStringLabel": {
+    "message": "(template string)",
+    "description": "Template string field hint."
+  },
+  "favoriteButton": {
+    "message": "Favorite",
+    "description": "Favorite function button."
+  },
+  "importLibraryButton": {
+    "message": "Import",
+    "description": "Import library button."
+  },
+  "exportLibraryButton": {
+    "message": "Export",
+    "description": "Export library button."
+  },
+  "libraryImported": {
+    "message": "Library imported.",
+    "description": "Library import success."
+  },
+  "libraryImportFailed": {
+    "message": "Could not import this library. Check the JSON file.",
+    "description": "Library import error."
+  },
+  "startTourButton": {
+    "message": "Tutorial",
+    "description": "Start tutorial button."
+  },
+  "tourNext": {
+    "message": "Next",
+    "description": "Tour next button."
+  },
+  "tourPrevious": {
+    "message": "Previous",
+    "description": "Tour previous button."
+  },
+  "tourDone": {
+    "message": "Done",
+    "description": "Tour finish button."
+  },
+  "tourClose": {
+    "message": "Close tutorial",
+    "description": "Tour close button."
+  },
+  "tourWelcomeTitle": {
+    "message": "Welcome to Prompt Composer",
+    "description": "Tour welcome title."
+  },
+  "tourWelcomeDescription": {
+    "message": "This guide shows you how to create, find, organize and reuse prompt functions.",
+    "description": "Tour welcome description."
+  },
+  "tourLanguageTitle": {
+    "message": "Choose your language",
+    "description": "Tour language step title."
+  },
+  "tourLanguageDescription": {
+    "message": "Switch between English and Spanish. The interface updates immediately.",
+    "description": "Tour language step description."
+  },
+  "tourCreateTitle": {
+    "message": "Create a function",
+    "description": "Tour create step title."
+  },
+  "tourCreateDescription": {
+    "message": "Add a name, parameters and a body. Use placeholders such as {name} inside the template.",
+    "description": "Tour create step description."
+  },
+  "tourSearchTitle": {
+    "message": "Find functions quickly",
+    "description": "Tour search step title."
+  },
+  "tourSearchDescription": {
+    "message": "Search by name, description or body. Favorites and frequently used functions appear first in the field.",
+    "description": "Tour search step description."
+  },
+  "tourLibraryTitle": {
+    "message": "Manage your library",
+    "description": "Tour library step title."
+  },
+  "tourLibraryDescription": {
+    "message": "Favorite, edit or delete functions here. Your library stays in browser storage.",
+    "description": "Tour library step description."
+  },
+  "tourTransferTitle": {
+    "message": "Move your library",
+    "description": "Tour transfer step title."
+  },
+  "tourTransferDescription": {
+    "message": "Export a backup or import an existing JSON library.",
+    "description": "Tour transfer step description."
+  },
+  "practiceEyebrow": {
+    "message": "Try it",
+    "description": "Practice panel eyebrow."
+  },
+  "practiceTitle": {
+    "message": "Practice using a command",
+    "description": "Practice panel title."
+  },
+  "practiceDescription": {
+    "message": "Edit the sample prompt, then use the keyboard shortcuts shown beside it.",
+    "description": "Practice panel description."
+  },
+  "shortcutExecutePrompt": {
+    "message": "Execute prompt",
+    "description": "Alt P shortcut description."
+  },
+  "shortcutQuoteSelection": {
+    "message": "Quote selected text",
+    "description": "Alt O shortcut description."
+  },
+  "shortcutOpenSuggestions": {
+    "message": "Open suggestions",
+    "description": "Control or command space shortcut description."
+  },
+  "shortcutNavigate": {
+    "message": "Navigate suggestions",
+    "description": "Arrow key shortcut description."
+  },
+  "shortcutInsert": {
+    "message": "Insert function",
+    "description": "Insert shortcut description."
+  },
+  "shortcutClose": {
+    "message": "Close suggestions",
+    "description": "Escape shortcut description."
+  },
+  "practiceCommandsLabel": {
+    "message": "Available commands",
+    "description": "Practice commands list label."
+  },
+  "practiceInputLabel": {
+    "message": "Prompt",
+    "description": "Practice input label."
+  },
+  "tourPracticeTitle": {
+    "message": "Practice in a safe field",
+    "description": "Tour practice step title."
+  },
+  "tourPracticeDescription": {
+    "message": "Edit the sample prompt and test the shortcuts. Alt+P executes the command in the field, Alt+O quotes selected text, and Ctrl/⌘+Space opens suggestions.",
+    "description": "Tour practice step description."
+  },
+  "parameterFormTitle": {
+    "message": "Fill in $1",
+    "description": "Heading for the function parameter form."
+  },
+  "parameterFormCancel": {
+    "message": "Back",
+    "description": "Cancel parameter entry."
+  },
+  "parameterFormInsert": {
+    "message": "Insert function",
+    "description": "Submit parameter form."
+  },
+  "parameterFormInvalid": {
+    "message": "Check the values and try again.",
+    "description": "Invalid parameter value error."
+  },
+  "parameterOptionalLabel": {
+    "message": "optional",
+    "description": "Optional parameter label."
   }
 }

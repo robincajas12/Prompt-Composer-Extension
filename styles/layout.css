@@ -1,0 +1,23 @@
+.shell { min-height:100vh; display:grid; grid-template-columns:230px minmax(0,1fr); }
+.sidebar {
+  position:sticky; top:0; height:100vh; padding:24px 16px;
+  border-right:1px solid var(--border); background:var(--surface);
+}
+.brand { display:flex; align-items:center; gap:10px; padding:0 8px 24px; }
+.brand-mark {
+  width:38px; height:38px; display:grid; place-items:center; border-radius:10px;
+  background:var(--primary); color:white; font-size:12px; font-weight:800;
+}
+.brand strong,.brand span { display:block; }
+.brand strong { font-size:14px; }
+.brand span { margin-top:2px; color:var(--muted); font-size:12px; }
+.sidebar nav { display:grid; gap:4px; }
+.nav-item {
+  display:flex; align-items:center; gap:10px; min-height:42px; padding:8px 10px;
+  border-radius:8px; color:var(--muted); text-decoration:none; font-weight:600;
+}
+.nav-item > span:first-child {
+  width:28px; height:28px; display:grid; place-items:center; border-radius:7px;
+  background:var(--surface-muted); font-size:11px;
+}
+.nav-item.active,.nav-item:hover { background:var(--primary-soft); color:var(--primary); }

@@ -1,23 +1,27 @@
 {
-  "name": "prompt",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "name": "prompt-composer-extension",
+  "version": "1.2.0",
+  "description": "Compose and execute prompt templates ($$function calls) in any text field.",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "tsc && node dist/index.js",
-    "build": "webpack --config webpack.config.js && cp manifest.json dist/ && cp options.html dist/ && cp options.css dist/ && cp -r _locales dist/"
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node test/smoke.cjs"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "prompt",
+    "chrome-extension",
+    "manifest-v3"
+  ],
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
-    "@types/chrome": "^0.1.6",
-    "@types/node": "^24.3.1",
-    "ts-loader": "^9.5.4",
-    "typescript": "^5.9.2",
-    "webpack": "^5.101.3",
-    "webpack-cli": "^6.0.1"
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.63.0",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "driver.js": "^1.14.0"
   }
 }

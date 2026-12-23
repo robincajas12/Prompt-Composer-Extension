@@ -1,0 +1,147 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 330px;
+  max-height: 460px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #ffffff;
+  color: #1c1e21;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #3838a8;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+header .hint {
+  margin-left: auto;
+  color: #8a919c;
+  font-size: 11px;
+}
+
+header .hint code {
+  background: #f1f2f4;
+  border: 1px solid #d7dbe0;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+#search {
+  margin: 10px 12px 6px;
+  padding: 7px 9px;
+  border: 1px solid #d7dbe0;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+}
+
+#search:focus {
+  border-color: #3838a8;
+}
+
+#list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 6px 8px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 40px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.row:hover,
+.row.active {
+  background: #eeeeff;
+}
+
+.row .name {
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #3838a8;
+}
+
+.row .name .star {
+  color: #c9a227;
+}
+
+.row .desc {
+  color: #747f92;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.empty {
+  padding: 16px 8px;
+  color: #8a919c;
+  text-align: center;
+  font-size: 12px;
+}
+
+footer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border-top: 1px solid #e5e7eb;
+  color: #8a919c;
+  font-size: 11px;
+}
+
+footer kbd {
+  background: #f1f2f4;
+  border: 1px solid #d7dbe0;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-family: inherit;
+}
+
+footer a {
+  margin-left: auto;
+  color: #3838a8;
+  text-decoration: none;
+  font-size: 14px;
+}

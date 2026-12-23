@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prompt Composer</title>
+  <link href="popup.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <span class="brand-mark" aria-hidden="true">PC</span>
+    <h1>Prompt Composer</h1>
+    <span class="hint">Type <code>$$</code> in any field</span>
+  </header>
+
+  <input id="search" type="search" placeholder="Search functions…" autocomplete="off" spellcheck="false">
+
+  <ul id="list" role="listbox" aria-label="Functions"></ul>
+
+  <footer>
+    <span><kbd>Enter</kbd> insert</span>
+    <span><kbd>Alt+P</kbd> run</span>
+    <span><kbd>Alt+O</kbd> quote</span>
+    <a href="options.html" target="_blank" rel="noopener" title="Options">⚙</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

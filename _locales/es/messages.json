@@ -44,7 +44,7 @@
     "description": "Placeholder para el input de nombre de función."
   },
   "functionDescriptionLabel": {
-    "message": "Descripción <small>(opcional)</small>",
+    "message": "Descripción",
     "description": "Etiqueta para el input de descripción de función."
   },
   "functionDescriptionPlaceholder": {
@@ -52,7 +52,7 @@
     "description": "Placeholder para el input de descripción de función."
   },
   "functionParamsLabel": {
-    "message": "Parámetros <small>(separados por coma)</small>",
+    "message": "Parámetros",
     "description": "Etiqueta para el input de parámetros de función."
   },
   "functionParamsPlaceholder": {
@@ -60,7 +60,7 @@
     "description": "Placeholder para el input de parámetros de función."
   },
   "functionBodyLabel": {
-    "message": "Cuerpo de la Función <small>(plantilla de texto)</small>",
+    "message": "Cuerpo de la función",
     "description": "Etiqueta para el input de cuerpo de función."
   },
   "functionBodyPlaceholder": {
@@ -140,5 +140,233 @@
   "languageEs": {
     "message": "Español",
     "description": "Opción de idioma español."
+  },
+  "workspaceLabel": {
+    "message": "Espacio de trabajo",
+    "description": "Etiqueta de la sección del espacio de trabajo."
+  },
+  "languageHint": {
+    "message": "Elige el idioma de la interfaz.",
+    "description": "Ayuda de la configuración de idioma."
+  },
+  "searchFunctionsPlaceholder": {
+    "message": "Buscar funciones",
+    "description": "Placeholder del campo de búsqueda."
+  },
+  "functionEditorLabel": {
+    "message": "Editor de funciones",
+    "description": "Etiqueta superior del editor de funciones."
+  },
+  "editFunctionHeading": {
+    "message": "Editar función",
+    "description": "Encabezado del modal de edición."
+  },
+  "editButton": {
+    "message": "Editar",
+    "description": "Texto del botón editar."
+  },
+  "cancelButton": {
+    "message": "Cancelar",
+    "description": "Texto del botón cancelar."
+  },
+  "emptyFunctionsHint": {
+    "message": "Añade una función para comenzar a componer prompts.",
+    "description": "Ayuda que se muestra en el estado vacío."
+  },
+  "noSearchResults": {
+    "message": "Ninguna función coincide con tu búsqueda.",
+    "description": "Mensaje cuando la búsqueda no tiene resultados."
+  },
+  "invalidFunctionName": {
+    "message": "Usa letras, números y guiones bajos; comienza con una letra.",
+    "description": "Mensaje de validación para nombres de función."
+  },
+  "invalidParameterName": {
+    "message": "Los parámetros deben comenzar con una letra y contener solo letras, números o guiones bajos.",
+    "description": "Mensaje de validación para nombres de parámetro."
+  },
+  "previewLabel": {
+    "message": "Vista previa",
+    "description": "Etiqueta del panel de vista previa."
+  },
+  "refreshPreviewButton": {
+    "message": "Actualizar",
+    "description": "Botón para actualizar la vista previa."
+  },
+  "previewEmpty": {
+    "message": "Añade parámetros y un cuerpo para ver el resultado.",
+    "description": "Estado vacío de la vista previa."
+  },
+  "optionalLabel": {
+    "message": "(opcional)",
+    "description": "Etiqueta de campo opcional."
+  },
+  "commaSeparatedLabel": {
+    "message": "(separados por coma)",
+    "description": "Ayuda para campos separados por coma."
+  },
+  "templateStringLabel": {
+    "message": "(plantilla de texto)",
+    "description": "Ayuda para campos de plantilla de texto."
+  },
+  "favoriteButton": {
+    "message": "Favorito",
+    "description": "Botón para marcar función favorita."
+  },
+  "importLibraryButton": {
+    "message": "Importar",
+    "description": "Botón para importar biblioteca."
+  },
+  "exportLibraryButton": {
+    "message": "Exportar",
+    "description": "Botón para exportar biblioteca."
+  },
+  "libraryImported": {
+    "message": "Biblioteca importada.",
+    "description": "Éxito al importar biblioteca."
+  },
+  "libraryImportFailed": {
+    "message": "No se pudo importar esta biblioteca. Revisa el archivo JSON.",
+    "description": "Error al importar biblioteca."
+  },
+  "startTourButton": {
+    "message": "Tutorial",
+    "description": "Botón para iniciar el tutorial."
+  },
+  "tourNext": {
+    "message": "Siguiente",
+    "description": "Botón siguiente del tutorial."
+  },
+  "tourPrevious": {
+    "message": "Anterior",
+    "description": "Botón anterior del tutorial."
+  },
+  "tourDone": {
+    "message": "Finalizar",
+    "description": "Botón para finalizar el tutorial."
+  },
+  "tourClose": {
+    "message": "Cerrar tutorial",
+    "description": "Botón para cerrar el tutorial."
+  },
+  "tourWelcomeTitle": {
+    "message": "Bienvenido a Prompt Composer",
+    "description": "Título de bienvenida del tutorial."
+  },
+  "tourWelcomeDescription": {
+    "message": "Esta guía te muestra cómo crear, encontrar, organizar y reutilizar funciones de prompt.",
+    "description": "Descripción de bienvenida del tutorial."
+  },
+  "tourLanguageTitle": {
+    "message": "Elige tu idioma",
+    "description": "Título del paso de idioma."
+  },
+  "tourLanguageDescription": {
+    "message": "Cambia entre inglés y español. La interfaz se actualiza al momento.",
+    "description": "Descripción del paso de idioma."
+  },
+  "tourCreateTitle": {
+    "message": "Crea una función",
+    "description": "Título del paso de creación."
+  },
+  "tourCreateDescription": {
+    "message": "Añade un nombre, parámetros y un cuerpo. Usa marcadores como {name} dentro de la plantilla.",
+    "description": "Descripción del paso de creación."
+  },
+  "tourSearchTitle": {
+    "message": "Encuentra funciones rápido",
+    "description": "Título del paso de búsqueda."
+  },
+  "tourSearchDescription": {
+    "message": "Busca por nombre, descripción o cuerpo. Los favoritos y las funciones usadas aparecen primero en los campos.",
+    "description": "Descripción del paso de búsqueda."
+  },
+  "tourLibraryTitle": {
+    "message": "Gestiona tu biblioteca",
+    "description": "Título del paso de biblioteca."
+  },
+  "tourLibraryDescription": {
+    "message": "Marca favoritos, edita o elimina funciones desde aquí. Tu biblioteca se guarda en el navegador.",
+    "description": "Descripción del paso de biblioteca."
+  },
+  "tourTransferTitle": {
+    "message": "Mueve tu biblioteca",
+    "description": "Título del paso de transferencia."
+  },
+  "tourTransferDescription": {
+    "message": "Exporta una copia de seguridad o importa una biblioteca JSON existente.",
+    "description": "Descripción del paso de transferencia."
+  },
+  "practiceEyebrow": {
+    "message": "Pruébalo",
+    "description": "Texto superior del panel de práctica."
+  },
+  "practiceTitle": {
+    "message": "Practica usando un comando",
+    "description": "Título del panel de práctica."
+  },
+  "practiceDescription": {
+    "message": "Edita el prompt de ejemplo y usa los atajos de teclado que aparecen al lado.",
+    "description": "Descripción del panel de práctica."
+  },
+  "shortcutExecutePrompt": {
+    "message": "Ejecutar prompt",
+    "description": "Descripción del atajo Alt P."
+  },
+  "shortcutQuoteSelection": {
+    "message": "Convertir selección en argumento",
+    "description": "Descripción del atajo Alt O."
+  },
+  "shortcutOpenSuggestions": {
+    "message": "Abrir sugerencias",
+    "description": "Descripción del atajo Control o Comando Espacio."
+  },
+  "shortcutNavigate": {
+    "message": "Navegar sugerencias",
+    "description": "Descripción del atajo con flechas."
+  },
+  "shortcutInsert": {
+    "message": "Insertar función",
+    "description": "Descripción del atajo para insertar."
+  },
+  "shortcutClose": {
+    "message": "Cerrar sugerencias",
+    "description": "Descripción del atajo Escape."
+  },
+  "practiceCommandsLabel": {
+    "message": "Comandos disponibles",
+    "description": "Etiqueta de la lista de comandos de práctica."
+  },
+  "practiceInputLabel": {
+    "message": "Prompt",
+    "description": "Etiqueta del campo de práctica."
+  },
+  "tourPracticeTitle": {
+    "message": "Practica en un campo seguro",
+    "description": "Título del paso práctico del tutorial."
+  },
+  "tourPracticeDescription": {
+    "message": "Edita el prompt de ejemplo y prueba los atajos. Alt+P ejecuta el comando del campo, Alt+O convierte la selección en argumento y Ctrl/⌘+Espacio abre sugerencias.",
+    "description": "Descripción del paso práctico del tutorial."
+  },
+  "parameterFormTitle": {
+    "message": "Completa $1",
+    "description": "Título del formulario de parámetros."
+  },
+  "parameterFormCancel": {
+    "message": "Volver",
+    "description": "Cancelar la entrada de parámetros."
+  },
+  "parameterFormInsert": {
+    "message": "Insertar función",
+    "description": "Enviar el formulario de parámetros."
+  },
+  "parameterFormInvalid": {
+    "message": "Revisa los valores e inténtalo de nuevo.",
+    "description": "Error de valor de parámetro inválido."
+  },
+  "parameterOptionalLabel": {
+    "message": "opcional",
+    "description": "Etiqueta de parámetro opcional."
   }
 }
