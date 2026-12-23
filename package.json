@@ -1,13 +1,14 @@
 {
   "name": "prompt-composer-extension",
-  "version": "1.2.0",
+  "version": "1.0.3",
   "description": "Compose and execute prompt templates ($$function calls) in any text field.",
   "private": true,
   "scripts": {
     "build": "node build.mjs",
     "watch": "node build.mjs --watch",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "node test/smoke.cjs"
+    "test:e2e": "node test/smoke.cjs",
+    "package": "npm run build && cd dist && rm -f ../prompt-composer-*.zip && zip -r -q ../prompt-composer-$(node -p \"require('../package.json').version\").zip . -x '*.map'"
   },
   "keywords": [
     "prompt",

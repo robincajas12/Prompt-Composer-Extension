@@ -29,7 +29,7 @@ export function injectCommandStyles(): void {
     #pcv2-param-hint {
       max-width: 390px; border: 1px solid #dde2ec; border-radius: 9px; background: #172033;
       color: #e8ecf4; box-shadow: 0 12px 34px rgba(27,39,66,.22); padding: 9px 11px;
-      font-size: 12px; line-height: 1.45;
+      font-size: 12px; line-height: 1.45; pointer-events: none;
     }
     #pcv2-suggestions:has(.pc-parameter-form) { padding: 14px; }
     .pc-parameter-form { display: grid; gap: 10px; }

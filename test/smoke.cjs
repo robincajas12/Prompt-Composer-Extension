@@ -211,6 +211,16 @@ async function main() {
     const optionsPage = await ctx.newPage();
     await optionsPage.goto(`chrome-extension://${extId}/options.html`);
     const practice = optionsPage.locator('#practiceInput');
+    const optionsContextActive = await sw.evaluate(async () => {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      const contexts = await chrome.runtime.getContexts({
+        contextTypes: ['TAB'],
+        documentUrls: [chrome.runtime.getURL('options.html')],
+      });
+      return contexts.some((context) => context.tabId === tab?.id);
+    });
+    check('atajos globales detectan la página de opciones activa', optionsContextActive);
+
     await practice.fill('$$withRole(a helpful expert)');
     await practice.focus();
     await optionsPage.keyboard.press('Alt+P');
@@ -219,6 +229,15 @@ async function main() {
     );
     check('práctica ejecuta Alt+P con el motor real',
       await practice.inputValue() === 'Actúa como a helpful expert.');
+    await practice.fill('$$withRole(routed command)');
+    await sw.evaluate(() =>
+      chrome.runtime.sendMessage({ action: 'practice-command', command: 'execute-prompt' })
+    );
+    await optionsPage.waitForFunction(
+      () => document.querySelector('#practiceInput')?.value === 'Actúa como routed command.',
+    );
+    check('la página de práctica recibe comandos globales',
+      await practice.inputValue() === 'Actúa como routed command.');
     check('práctica no ofrece un botón Execute',
       await optionsPage.locator('#practiceRunBtn').count() === 0);
 
@@ -231,6 +250,15 @@ async function main() {
     check('práctica convierte la selección con Alt+O',
       await practice.inputValue() === "$$withRole('a helpful expert')",
       await practice.inputValue());
+
+    await practice.fill('$$withRole(');
+    await optionsPage.waitForSelector('#pcv2-param-hint', { state: 'visible' });
+    const hintCoversField = await optionsPage.evaluate(() => {
+      const field = document.querySelector('#practiceInput').getBoundingClientRect();
+      const hint = document.querySelector('#pcv2-param-hint').getBoundingClientRect();
+      return hint.top < field.bottom && hint.bottom > field.top;
+    });
+    check('ayuda de parámetros no tapa el campo de práctica', !hintCoversField);
 
     await practice.fill('$$withR');
     await practice.focus();
@@ -319,7 +347,7 @@ async function main() {
       el.value = "it's a test";
       el.setSelectionRange(0, el.value.length);
     });
-    await sendAction(sw, 'use-input-text');
+    await page.keyboard.press('Alt+O');
     await page.waitForFunction(
       (expected) => document.getElementById('plain').value === expected,
       "'it\\'s a test'",
@@ -329,13 +357,14 @@ async function main() {
     check('use-input-text cita la selección con escapes', quoted === "'it\\'s a test'", JSON.stringify(quoted));
 
     // --- 4b. use-input-text reaches a React-style controlled input ------
+    await page.waitForTimeout(150);
     await page.evaluate(() => {
       const el = document.getElementById('reactish');
       el.focus();
       el.value = "it's react";
       el.setSelectionRange(0, el.value.length);
     });
-    await sendAction(sw, 'use-input-text');
+    await page.keyboard.press('Alt+O');
     await page.waitForFunction(
       (expected) => window.__getReactState() === expected,
       "'it\\'s react'",

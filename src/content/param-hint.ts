@@ -14,7 +14,21 @@ export class ParamHintManager {
       return;
     }
     this.render(meta, args);
-    this.box.showAt({ x: point.x + 24, y: point.y - 42 });
+    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+      this.showBesideField(target);
+    } else {
+      this.box.showAt({ x: point.x + 24, y: point.y - 42 });
+    }
+  }
+
+  private showBesideField(target: HTMLInputElement | HTMLTextAreaElement): void {
+    const field = target.getBoundingClientRect();
+    const gap = 8;
+    this.box.showAt({ x: field.left, y: field.bottom + gap });
+    const hint = this.box.element.getBoundingClientRect();
+    if (hint.bottom > window.innerHeight - gap) {
+      this.box.element.style.top = `${Math.max(gap, field.top - hint.height - gap)}px`;
+    }
   }
 
   render(meta: FunctionMetadata, args: string): void {

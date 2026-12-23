@@ -1,23 +1,9 @@
-import { ensureContentScript, getActiveTabId, sendToTab } from './background/tab';
+import { getActiveTabId, sendWithFallback } from './background/tab';
+import { registerCommandShortcuts } from './background/commands';
 import { getAvailableFunctions } from './template-engine';
 import { getFavorites, getUsage } from './shared/storage';
 
-type Message = Record<string, unknown>;
-
-async function sendWithFallback(tabId: number, message: Message): Promise<void> {
-  if ((await sendToTab(tabId, message)) === 'missing') {
-    if (await ensureContentScript(tabId)) {
-      await sendToTab(tabId, message);
-    }
-  }
-}
-
-chrome.commands.onCommand.addListener(async (command) => {
-  if (command !== 'execute-prompt' && command !== 'use-input-text') return;
-  const tabId = await getActiveTabId();
-  if (tabId == null) return;
-  await sendWithFallback(tabId, { action: command });
-});
+registerCommandShortcuts();
 
 /**
  * Toolbar popup relay: the popup cannot touch the page itself, and the
